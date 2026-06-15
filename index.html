@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Secret Access ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:black;
+    overflow:hidden;
+    font-family:Courier New;
+    color:white;
+
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    text-align:center;
+}
+
+.container{
+    z-index:2;
+    width:90%;
+}
+
+.hidden{
+    display:none;
+}
+
+h1{
+
+    font-size:48px;
+
+    margin-bottom:15px;
+
+    color:#ff4da6;
+
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+    from{
+        text-shadow:0 0 10px #ff1493;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px #ff1493,
+        0 0 40px #ff1493;
+    }
+}
+
+p{
+
+    font-size:24px;
+
+    margin-bottom:25px;
+
+    padding:0 20px;
+
+    line-height:1.5;
+}
+
+button{
+
+    padding:14px 30px;
+
+    margin:10px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#ff006a;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 0 15px #ff1493;
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+    background:#ff4da6;
+}
+
+.loadingContainer{
+
+    width:400px;
+
+    max-width:90%;
+
+    background:#222;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin:auto;
+}
+
+#loadingBar{
+
+    width:0%;
+
+    height:18px;
+
+    background:#ff1493;
+
+    border-radius:20px;
+
+    transition:0.2s;
+}
+
+.photo{
+
+    width:220px;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    margin-top:20px;
+
+    border:4px solid white;
+
+    box-shadow:0 0 40px #ff1493;
+
+    animation:zoomIn 2s ease;
+}
+
+@keyframes zoomIn{
+
+    from{
+        transform:scale(0.3);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.finalText{
+
+    margin-top:18px;
+
+    font-size:26px;
+
+    line-height:1.7;
+
+    min-height:60px;
+}
+
+.fadeIn{
+
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+.heart{
+
+    position:absolute;
+
+    color:red;
+
+    animation:float 8s linear infinite;
+
+    opacity:0.8;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+#errorMessage{
+
+    color:#ff4d4d;
+
+    margin-top:15px;
+
+    font-size:20px;
+
+    animation:shake 0.3s;
+}
+
+@keyframes shake{
+
+    0%{
+        transform:translateX(-5px);
+    }
+
+    25%{
+        transform:translateX(5px);
+    }
+
+    50%{
+        transform:translateX(-5px);
+    }
+
+    75%{
+        transform:translateX(5px);
+    }
+
+    100%{
+        transform:translateX(0);
+    }
+}
+
+.ultimateReveal{
+
+    animation:
+    finalZoom 2s ease,
+    glowPulse 2s infinite alternate;
+}
+
+@keyframes finalZoom{
+
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes glowPulse{
+
+    from{
+        text-shadow:0 0 10px #ff1493;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px #ff1493,
+        0 0 40px #ff1493;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="bgHearts"></div>
+
+<div class="container">
+
+    <!-- SCREEN 1 -->
+
+    <div id="screen1">
+
+        <h1>
+            SECRET SYSTEM ❤️
+        </h1>
+
+        <p id="introText">
+        </p>
+
+        <button onclick="startExperience()">
+            START
+        </button>
+
+    </div>
+
+    <!-- SCREEN 2 -->
+
+    <div id="screen2" class="hidden">
+
+        <h1>
+            SECURITY QUESTION 🔐
+        </h1>
+
+        <p>
+            Who turned out to be my favorite notification?
+        </p>
+
+        <button onclick="wrongAnswer()">
+            Spam Notifications 📩
+        </button>
+
+        <button onclick="correctAnswer()">
+            You ❤️
+        </button>
+
+        <button onclick="wrongAnswer()">
+            Some Random Ping 📱
+ </button>
+
+        <div id="errorMessage"></div>
+
+    </div>
+
+    <!-- SCREEN 3 -->
+
+    <div id="screen3" class="hidden">
+
+        <h1>
+            ACCESS GRANTED ❤️
+        </h1>
+
+        <p>
+            Decrypting hidden feelings...
+        </p>
+
+        <div class="loadingContainer">
+
+            <div id="loadingBar"></div>
+
+        </div>
+
+    </div>
+
+    <!-- FINAL SCREEN -->
+
+    <div id="finalScreen" class="hidden">
+
+        <h1>
+            MATCH DETECTED ❤️
+        </h1>
+
+        <img src="herphoto.png"
+        class="photo hidden"
+        id="photo">
+
+        <div id="typingText"
+        class="finalText">
+        </div>
+
+        <button id="revealBtn"
+        class="hidden"
+        onclick="revealFeelings()">
+
+            Unhide My Feelings ❤️
+
+        </button>
+
+        <div id="loveMessage"
+        class="finalText hidden fadeIn">
+
+            Somehow, among billions of people...<br><br>
+
+            you became my favorite feeling ❤️
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SONG -->
+
+<audio id="music">
+
+    <source src="song.mp3" type="audio/mp3">
+
+</audio>
+
+<script>
+
+function startExperience(){
+
+    document.getElementById("screen1")
+    .classList.add("hidden");
+
+    document.getElementById("screen2")
+    .classList.remove("hidden");
+}
+
+function wrongAnswer(){
+
+    const error =
+    document.getElementById("errorMessage");
+
+    error.innerHTML =
+    "ACCESS DENIED ❌ Suspicious answer detected.";
+
+    setTimeout(()=>{
+
+        error.innerHTML = "";
+
+    },2000);
+}
+
+function correctAnswer(){
+
+    document.getElementById("screen2")
+    .classList.add("hidden");
+
+    document.getElementById("screen3")
+    .classList.remove("hidden");
+
+    startLoading();
+}
+
+function startLoading(){
+
+    let bar =
+    document.getElementById("loadingBar");
+
+    let width = 0;
+
+    let interval = setInterval(()=>{
+
+        width++;
+
+        bar.style.width = width + "%";
+
+        if(width >= 100){
+
+            clearInterval(interval);
+
+            showFinalScreen();
+        }
+
+    },40);
+}
+
+function showFinalScreen(){
+
+    document.getElementById("screen3")
+    .classList.add("hidden");
+
+    document.getElementById("finalScreen")
+    .classList.remove("hidden");
+
+    const music =
+    document.getElementById("music");
+
+    music.volume = 0;
+
+    music.play();
+
+    let fade = setInterval(()=>{
+
+        if(music.volume < 1){
+
+            music.volume += 0.05;
+
+        }else{
+
+            clearInterval(fade);
+        }
+
+    },200);
+
+    // IMAGE APPEAR
+
+    setTimeout(()=>{
+
+        document.getElementById("photo")
+        .classList.remove("hidden");
+
+    },1500);
+
+    // TYPING TEXT
+
+    setTimeout(()=>{
+
+        typeFinalText(
+        "Emotional Connection Successfully Detected..."
+        );
+
+    },3200);
+
+    // BUTTON APPEAR
+
+    setTimeout(()=>{
+
+        document.getElementById("revealBtn")
+        .classList.remove("hidden");
+
+    },5200);
+}
+
+function revealFeelings(){
+
+    document.getElementById("revealBtn")
+    .style.display = "none";
+
+    const msg =
+    document.getElementById("loveMessage");
+
+    msg.classList.remove("hidden");
+
+    msg.classList.add("ultimateReveal");
+
+    burstHearts();
+}
+
+function typeFinalText(text){
+
+    let i = 0;
+
+    const target =
+    document.getElementById("typingText");
+
+    target.innerHTML = "";
+
+    let interval = setInterval(()=>{
+
+        target.innerHTML += text.charAt(i);
+
+        i++;
+
+        if(i >= text.length){
+
+            clearInterval(interval);
+        }
+
+    },60);
+}
+
+function typeIntroText(){
+
+    const text =
+    "Initializing emotional security system...";
+
+    let i = 0;
+
+    const target =
+    document.getElementById("introText");
+
+    let interval = setInterval(()=>{
+
+        target.innerHTML += text.charAt(i);
+
+        i++;
+
+        if(i >= text.length){
+
+            clearInterval(interval);
+        }
+
+    },50);
+}
+
+function createFloatingHearts(){
+
+    setInterval(()=>{
+
+        const heart =
+        document.createElement("div");
+
+        heart.classList.add("heart");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.left =
+        Math.random()*100 + "vw";
+
+        heart.style.fontSize =
+        Math.random()*25 + 18 + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },8000);
+
+    },500);
+}
+
+function burstHearts(){
+
+    for(let i = 0; i < 25; i++){
+
+        const heart =
+        document.createElement("div");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.position = "absolute";
+
+        heart.style.left = "50%";
+
+        heart.style.top = "50%";
+
+        heart.style.fontSize =
+        Math.random()*25 + 20 + "px";
+
+        heart.style.pointerEvents = "none";
+
+        const x =
+        (Math.random() - 0.5) * 1000;
+
+        const y =
+        (Math.random() - 0.5) * 1000;
+
+        heart.style.transition =
+        "2s ease-out";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+
+            heart.style.transform =
+            `translate(${x}px, ${y}px)`;
+
+            heart.style.opacity = "0";
+
+        },50);
+
+        setTimeout(()=>{
+
+            heart.remove();
+
+        },2000);
+    }
+}
+
+typeIntroText();
+
+createFloatingHearts();
+
+</script>
+
+</body>
+</html>
